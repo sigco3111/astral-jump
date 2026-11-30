@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { CHARACTERS } from '../content/characters';
-import { t } from '../content/strings';
+import { t, loc, nextLang } from '../content/strings';
 import { audio } from '../audio/engine';
 import { music } from '../audio/music';
 import { characterKey } from '../core/art';
@@ -87,7 +88,7 @@ export class TitleScene extends Phaser.Scene {
 
     this.add
       .text(VIEW_W / 2, 76, 'ASTRAL JUMP', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '54px',
         color: '#f2e8d5',
       })
@@ -97,7 +98,7 @@ export class TitleScene extends Phaser.Scene {
 
     this.add
       .text(VIEW_W / 2, 120, t(this.lang, 'title.tagline'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '14px',
         color: '#b9c4d8',
       })
@@ -105,7 +106,7 @@ export class TitleScene extends Phaser.Scene {
 
     this.add
       .text(CARDS_X, 176, t(this.lang, 'title.choose'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '12px',
         color: '#7f93b8',
       })
@@ -117,7 +118,7 @@ export class TitleScene extends Phaser.Scene {
     this.menu.forEach((_, index) => {
       const row = this.add
         .text(MENU_X, MENU_Y + index * MENU_STEP, '', {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: '17px',
           fixedWidth: 270,
           padding: { x: 12, y: 5 },
@@ -132,12 +133,12 @@ export class TitleScene extends Phaser.Scene {
     });
 
     this.hint = this.add
-      .text(24, VIEW_H - 16, '', { fontFamily: 'monospace', fontSize: '12px', color: '#98a6c4' })
+      .text(24, VIEW_H - 16, '', { fontFamily: FONT_FAMILY, fontSize: '12px', color: '#98a6c4' })
       .setOrigin(0, 1);
 
     this.add
       .text(VIEW_W - 24, 40, t(this.lang, 'title.jam'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '12px',
         color: '#6f7f9e',
       })
@@ -146,7 +147,7 @@ export class TitleScene extends Phaser.Scene {
     if (this.bestMs > 0) {
       this.add
         .text(VIEW_W - 24, 58, t(this.lang, 'title.best', { time: formatTime(this.bestMs) }), {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: '12px',
           color: '#f2c46b',
         })
@@ -156,7 +157,7 @@ export class TitleScene extends Phaser.Scene {
     const player = activeProfile();
     this.add
       .text(24, 20, t(this.lang, 'title.player', { name: player?.name ?? '' }), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '12px',
         color: '#f2c46b',
       })
@@ -175,7 +176,7 @@ export class TitleScene extends Phaser.Scene {
             name: CHARACTERS.find((c) => c.id === this.save?.character)?.name ?? '',
           }),
           {
-            fontFamily: 'monospace',
+            fontFamily: FONT_FAMILY,
             fontSize: '12px',
             color: '#8fe6ff',
           }
@@ -311,21 +312,21 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5, 0);
     const name = this.add
       .text(0, 6, character.name.toUpperCase(), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '17px',
         color: '#f2e8d5',
       })
       .setOrigin(0.5);
     const role = this.add
-      .text(0, 26, character.title[this.lang], {
-        fontFamily: 'monospace',
+      .text(0, 26, loc(this.lang, character.title), {
+        fontFamily: FONT_FAMILY,
         fontSize: '12px',
         color: '#8fe6ff',
       })
       .setOrigin(0.5);
     const blurb = this.add
-      .text(0, 44, character.blurb[this.lang], {
-        fontFamily: 'monospace',
+      .text(0, 44, loc(this.lang, character.blurb), {
+        fontFamily: FONT_FAMILY,
         fontSize: '11px',
         color: '#9aa8c6',
         align: 'center',
@@ -409,7 +410,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private toggleLang(): void {
-    this.lang = this.lang === 'es' ? 'en' : 'es';
+    this.lang = nextLang(this.lang);
     saveSettings({ ...loadSettings(), language: this.lang });
     this.scene.restart({ selected: this.selected, focus: this.menu[this.menuIndex].id });
   }

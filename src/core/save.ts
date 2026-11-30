@@ -15,7 +15,7 @@ import { addRun, board, forgetPlayer, type BoardRow } from './leaderboard';
 import { summarise, type ProfileSummary } from './players';
 import type { SaveData, Settings } from '../types';
 
-const DEFAULT_SETTINGS: Settings = { mute: false, language: 'en' };
+const DEFAULT_SETTINGS: Settings = { mute: false, language: 'ko' };
 
 /**
  * Settings fields that belong to the player, not to the machine: they travel

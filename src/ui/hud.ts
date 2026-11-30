@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { ASTRAL, VIEW_H, VIEW_W, DEPTH } from '../config';
 import { hudLayout, type ShiftState } from './layout';
 import type { Lang } from '../types';
@@ -54,7 +55,7 @@ export class Hud {
 
     this.chapterText = scene.add
       .text(BAR_X, 12, '', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '15px',
         color: CREAM,
       })
@@ -64,7 +65,7 @@ export class Hud {
 
     this.levelText = scene.add
       .text(VIEW_W - BAR_X, 12, '', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '14px',
         color: AMBER,
       })
@@ -77,7 +78,7 @@ export class Hud {
 
     this.energyLabel = scene.add
       .text(BAR_X, BAR_Y + BAR_H + 5, '', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '10px',
         color: CYAN,
       })
@@ -87,7 +88,7 @@ export class Hud {
 
     this.shardText = scene.add
       .text(VIEW_W - BAR_X, 46, '', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '13px',
         color: AMBER,
       })
@@ -98,7 +99,7 @@ export class Hud {
 
     this.timeText = scene.add
       .text(VIEW_W - BAR_X, 66, '', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '13px',
         color: CREAM,
       })
@@ -111,7 +112,7 @@ export class Hud {
     this.keyCap = scene.add.graphics().setScrollFactor(0).setDepth(DEPTH.hud);
     const keyLabel = (x: number, y: number, size: number) =>
       scene.add
-        .text(x, y, '', { fontFamily: 'monospace', fontSize: `${size}px`, color: CREAM })
+        .text(x, y, '', { fontFamily: FONT_FAMILY, fontSize: `${size}px`, color: CREAM })
         .setOrigin(0.5)
         .setScrollFactor(0)
         .setDepth(DEPTH.hud + 1);
@@ -121,7 +122,7 @@ export class Hud {
 
     this.toastText = scene.add
       .text(VIEW_W / 2, VIEW_H - 96, '', {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '16px',
         color: CREAM,
         align: 'center',

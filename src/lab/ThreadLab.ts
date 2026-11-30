@@ -208,7 +208,7 @@ export class ThreadLab {
     LAB.signs.forEach((sign, index) => {
       if (this.told.has(index) || player.x < sign.tx * TILE) return;
       this.told.add(index);
-      host.say(sign[host.lang]);
+      host.say(sign[host.lang === 'ko' ? 'en' : host.lang]);
     });
 
     this.ring.setVisible(ghost !== null);

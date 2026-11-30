@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { DEPTH, VIEW_H, VIEW_W } from '../config';
 import type { Lang } from '../types';
 import { t } from '../content/strings';
@@ -35,12 +36,12 @@ export class Dialogue {
     panel.strokeRect(6, 6, width - 12, height - 12);
 
     this.speaker = scene.add.text(22, 14, '', {
-      fontFamily: 'monospace',
+      fontFamily: FONT_FAMILY,
       fontSize: '15px',
       color: '#f2c46b',
     });
     this.body = scene.add.text(22, 42, '', {
-      fontFamily: 'monospace',
+      fontFamily: FONT_FAMILY,
       fontSize: '17px',
       color: '#f2e8d5',
       wordWrap: { width: width - 44 },
@@ -48,7 +49,7 @@ export class Dialogue {
     });
     this.hint = scene.add
       .text(width - 20, height - 26, t(lang, 'dialogue.more'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '11px',
         color: '#7f93b8',
       })

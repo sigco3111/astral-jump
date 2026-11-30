@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
+import { koSpeaker } from '../content/ko';
+import { FONT_FAMILY } from '../config';
 import { ASTRAL, DEPTH, PLAYER, TILE, VIEW_H, VIEW_W } from '../config';
-import { lines, t } from '../content/strings';
+import { lines, t, loc, nextLang, langLabel } from '../content/strings';
 import { CHAPTERS, totalShards } from '../content/chapters';
 import { decorColumns } from '../content/decor';
 import { nextVolume } from '../core/volume';
@@ -520,9 +522,9 @@ export class GameScene extends Phaser.Scene {
     this.hud.setChapter(
       t(this.lang, 'hud.chapter', {
         n: `${this.run.chapterIndex + 1}`,
-        name: this.run.chapter.name[this.lang],
+        name: loc(this.lang, this.run.chapter.name),
       }),
-      `${this.run.level.id} · ${this.run.level.name[this.lang]}`
+      `${this.run.level.id} · ${loc(this.lang, this.run.level.name)}`
     );
     this.hud.setShards(this.run.shards.size);
     this.hud.setTime(this.run.timeMs);
@@ -552,7 +554,7 @@ export class GameScene extends Phaser.Scene {
     this.motes.stop();
 
     this.time.delayedCall(500, () => {
-      this.hud.toast(t(this.lang, 'toast.level', { name: this.run.level.name[this.lang] }), 'plain');
+      this.hud.toast(t(this.lang, 'toast.level', { name: loc(this.lang, this.run.level.name) }), 'plain');
     });
   }
 
@@ -908,7 +910,7 @@ export class GameScene extends Phaser.Scene {
   private talk(spec: AllySpec): void {
     this.astral.forceExit('level');
     this.physics.pause();
-    this.dialogue.show(spec.name, lines(this.lang, spec.lines), () => {
+    this.dialogue.show(this.lang === 'ko' ? koSpeaker(spec.name) : spec.name, lines(this.lang, spec.lines), () => {
       this.physics.resume();
       this.keys.flush();
     });
@@ -1204,7 +1206,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private toggleLanguage(): void {
-    this.lang = this.lang === 'es' ? 'en' : 'es';
+    this.lang = nextLang(this.lang);
     saveSettings({ ...loadSettings(), language: this.lang });
     this.rebuildUi();
     if (this.paused) this.renderPause();
@@ -1220,9 +1222,9 @@ export class GameScene extends Phaser.Scene {
     this.hud.setChapter(
       t(this.lang, 'hud.chapter', {
         n: `${this.run.chapterIndex + 1}`,
-        name: this.run.chapter.name[this.lang],
+        name: loc(this.lang, this.run.chapter.name),
       }),
-      `${this.run.level.id} · ${this.run.level.name[this.lang]}`
+      `${this.run.level.id} · ${loc(this.lang, this.run.level.name)}`
     );
     this.hud.setShards(this.run.shards.size);
     this.hud.setTime(this.run.timeMs);
@@ -1235,7 +1237,7 @@ export class GameScene extends Phaser.Scene {
   private pauseEntries(): Array<{ label: string; run: () => void }> {
     return [
       { label: t(this.lang, 'pause.resume'), run: () => this.closePause() },
-      { label: t(this.lang, 'pause.lang', { lang: this.lang.toUpperCase() }), run: () => this.toggleLanguage() },
+      { label: t(this.lang, 'pause.lang', { lang: langLabel(this.lang) }), run: () => this.toggleLanguage() },
       {
         label: t(this.lang, 'pause.mute', {
           state: audio.isMuted ? t(this.lang, 'pause.on') : t(this.lang, 'pause.off'),
@@ -1294,7 +1296,7 @@ export class GameScene extends Phaser.Scene {
 
     const title = this.add
       .text(VIEW_W / 2, 150, t(this.lang, 'pause.title'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '38px',
         color: '#f2e8d5',
       })
@@ -1307,7 +1309,7 @@ export class GameScene extends Phaser.Scene {
     entries.forEach((entry, index) => {
       const text = this.add
         .text(VIEW_W / 2, 212 + index * 33, '', {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: '20px',
           color: '#d9d2c4',
         })
@@ -1329,7 +1331,7 @@ export class GameScene extends Phaser.Scene {
 
     const hint = this.add
       .text(VIEW_W / 2, VIEW_H - 60, t(this.lang, 'pause.hint'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '13px',
         color: '#7f93b8',
       })

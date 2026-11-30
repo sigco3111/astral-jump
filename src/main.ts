@@ -21,6 +21,14 @@ import { wireTouchPad } from './ui/touch';
 const saved = loadSettings();
 audio.setVolumes(saved.musicVolume ?? 1, saved.sfxVolume ?? 1);
 
+// Phaser draws text to a canvas once, so the bundled Korean font must be ready first.
+// Never block the game on it: after 3 s it starts with the fallback font.
+const fontReady = Promise.race([
+  Promise.all([document.fonts.load("16px Galmuri11", '가나다ABC'), document.fonts.load("600 20px Galmuri11", '가')]),
+  new Promise((resolve) => window.setTimeout(resolve, 3000)),
+]).catch(() => undefined);
+await fontReady;
+
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
@@ -56,6 +64,16 @@ const unlock = () => {
 window.addEventListener('pointerdown', unlock);
 window.addEventListener('keydown', unlock);
 
+document.documentElement.lang = saved.language;
+const TOUCH_KO: Record<string, string> = { left: '왼쪽', right: '오른쪽', jump: '점프', astral: '유체' };
+if (saved.language === 'ko') {
+  document.title = 'Astral Jump — 유체 이탈 플랫포머';
+  document.querySelectorAll<HTMLButtonElement>('button[data-touch]').forEach((b) => {
+    const k = b.dataset.touch ?? '';
+    if (TOUCH_KO[k]) b.setAttribute('aria-label', TOUCH_KO[k]);
+    if (k === 'jump' || k === 'astral') b.textContent = TOUCH_KO[k];
+  });
+}
 const pad = document.getElementById('touch');
 if (pad) {
   wireTouchPad(pad);

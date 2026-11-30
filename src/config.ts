@@ -84,3 +84,6 @@ export const DEPTH = {
   fog: 40,
   hud: 100,
 } as const;
+
+/** Korean-capable pixel font (Galmuri11, OFL), bundled in public/fonts. */
+export const FONT_FAMILY = "Galmuri11, ui-monospace, 'Cascadia Mono', 'Courier New', monospace";

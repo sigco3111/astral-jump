@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { CHAPTERS } from '../content/chapters';
 import { parseLevel } from '../content/level';
 import { thumbnail } from '../content/thumbnail';
@@ -8,7 +9,7 @@ import { gamepad } from '../core/gamepad';
 import { mapProgress, missingShards } from '../core/progress';
 import { Run } from '../core/run';
 import { loadSave, loadSettings } from '../core/save';
-import { t } from '../content/strings';
+import { t, loc } from '../content/strings';
 import type { CharacterId, Lang, LevelDef } from '../types';
 
 const THUMB_W = 122;
@@ -65,13 +66,13 @@ export class WorldMapScene extends Phaser.Scene {
     this.add.image(-240, 0, 'bg-sky').setOrigin(0, 0);
     this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x05040c, 0.75).setOrigin(0);
     const text = (x: number, y: number, value: string, size: string, color: string) =>
-      this.add.text(x, y, value, { fontFamily: 'monospace', fontSize: size, color });
-    text(48, 35, this.lang === 'es' ? 'MUNDO 1 · LA TORRE DETENIDA' : 'WORLD 1 · THE STOPPED TOWER', '24px', '#f2e8d5');
-    text(48, 75, this.lang === 'es' ? 'Elige una sala desbloqueada' : 'Choose an unlocked room', '14px', '#98a6c4');
+      this.add.text(x, y, value, { fontFamily: FONT_FAMILY, fontSize: size, color });
+    text(48, 35, t(this.lang, 'map.world'), '24px', '#f2e8d5');
+    text(48, 75, t(this.lang, 'map.pick'), '14px', '#98a6c4');
     CHAPTERS.forEach((chapter, ci) => {
       const y = 122 + ci * 82;
       const visible = !chapter.bonus || this.unlocked.has(chapter.levels[0].id);
-      const name = visible ? chapter.name[this.lang] : '???';
+      const name = visible ? loc(this.lang, chapter.name) : '???';
       text(48, y, `${chapter.bonus ? '★' : ci + 1} · ${name}`, '16px', '#f2c46b');
       chapter.levels.forEach((level, li) => {
         const x = 380 + li * 138;
@@ -91,8 +92,8 @@ export class WorldMapScene extends Phaser.Scene {
       });
     });
     this.label = text(48, 450, '', '17px', '#f2e8d5');
-    text(48, 500, this.lang === 'es' ? 'Flechas elegir · ENTER jugar · ESC volver' : 'Arrows choose · ENTER play · ESC back', '13px', '#98a6c4');
-    text(VIEW_W - 48, 500, this.lang === 'es' ? 'VOLVER' : 'BACK', '15px', '#8fe6ff')
+    text(48, 500, t(this.lang, 'map.help'), '13px', '#98a6c4');
+    text(VIEW_W - 48, 500, t(this.lang, 'map.back'), '15px', '#8fe6ff')
       .setOrigin(1, 0)
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.back());
@@ -119,8 +120,8 @@ export class WorldMapScene extends Phaser.Scene {
     const entry = this.entries[this.selected];
     const level = CHAPTERS[entry.chapter].levels[entry.level];
     this.label.setText(this.unlocked.has(entry.id)
-      ? `${entry.id} · ${level.name[this.lang]}${this.shardNote(level)}`
-      : this.lang === 'es' ? 'Sala bloqueada' : 'Locked room');
+      ? `${entry.id} · ${loc(this.lang, level.name)}${this.shardNote(level)}`
+      : t(this.lang, 'map.locked'));
   }
 
   private drawThumb(level: LevelDef, chapter: number, x: number, y: number): void {

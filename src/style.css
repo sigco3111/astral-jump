@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('/fonts/Galmuri11.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --ink: #080a1c;
@@ -16,7 +22,7 @@ body {
   height: 100%;
   background: var(--ink);
   overflow: hidden;
-  font-family: ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
+  font-family: Galmuri11, ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
   color: var(--cream);
 }
 
@@ -61,7 +67,7 @@ body {
   border: 2px solid rgba(143, 230, 255, 0.5);
   background: rgba(12, 14, 32, 0.6);
   color: var(--cyan);
-  font: 600 20px/1 ui-monospace, monospace;
+  font: 600 20px/1 Galmuri11, ui-monospace, monospace;
   letter-spacing: 0.06em;
   touch-action: none;
   backdrop-filter: blur(1px);
@@ -96,7 +102,7 @@ body {
   outline-offset: -2px;
   background: rgba(13, 11, 26, 0.92);
   color: var(--cream);
-  font: 18px/1.2 ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
+  font: 18px/1.2 Galmuri11, ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
   letter-spacing: 2px;
   text-align: center;
   border-radius: 0;

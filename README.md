@@ -1,196 +1,59 @@
-# Astral Jump
+# Astral Jump 한국어판 (한글화)
 
-A pixel-art platformer about **astral projection**, made for
-[Game Off 2026](https://itch.io/jam/game-off-2026) (theme **SHIFT**).
+> 원작: [David7ce/astral-jump](https://github.com/David7ce/astral-jump) (MIT 라이선스) · 영문 원본 README는 [README.en.md](README.en.md)
+>
+> **▶ 플레이: https://sigco3111.github.io/astral-jump/**
 
-You are an oneironaut climbing a tower that stopped at midnight. Your body cannot
-cross its walls; your astral self can. Hold **Shift** to leave the body: the world
-slows to a crawl, the walls stop being walls, and a bar pays for every second.
+**Astral Jump**는 [Game Off 2026](https://itch.io/jam/game-off-2026) (주제 **SHIFT**)에 출품된 픽셀아트 플랫포머입니다. 자정에 멈춘 탑을 오르는 몽유자가 되어, **SHIFT**를 누르는 동안 몸을 벗어난 유체 상태로 벽을 통과하세요. 시간은 느려지지만 막대가 닳습니다.
 
-[Download the latest build](https://github.com/David7ce/astral-jump/releases/latest).
-
-## Play
-
-- `←` `→` or `A` `D` — walk · `Space`, `↑` or `W` — jump (hold for height, tap for a short hop)
-- `Shift` — astral projection, **held** while you want it; in the astral, **hold jump to fly, tap it twice for an astral jump**
-- Scroll through each room to its door: every room, passage included, ends at a door.
-- `Esc` — pause and settings (language, mute, restart, title) · `R` — restart the room · `M` — mute
-- Title menu: `↑` `↓` choose, `←` `→` body, `Enter` activate. Shortcuts: `C` continue, `L` language (the game opens in English), `V` world map, `B` times, `T` the attic once unlocked, `P` players
-- **Players.** The first time you open the game it asks for a name; that name keeps
-  its own run, its own record and its own attic in this browser. `P` on the title
-  switches player or adds another one, without touching the others.
-- The world map groups rooms by chapter. Select an unlocked room with arrows and
-  Enter, a controller, or a click. Completing a room unlocks the next one.
-  Map replays return to the map and do not overwrite the active saved run.
-- **Gamepad**: left stick or D-pad to move, A/✕ jump, B/○ or a trigger to project, Start to pause; the same buttons move through the menus.
-- On a phone the on-screen pad appears: left, right, jump, astral.
-
-## The two worlds
-
-| | Material | Astral |
+| 플레이어 선택 | 방 2-1 | 방 3-2 |
 | --- | --- | --- |
-| Ground, ledges (`#`, `=`) | solid | solid |
-| Walls (`W`) | solid | **pass through** |
-| Astral slabs (`~`) | you see a faint outline | solid, walk on them, drawn over the body |
-| Veils (`V`) | **walk through** | solid, floor to ceiling |
-| Spikes (`^`) | hurt | hurt |
-| Shades (`e`) | hurt on touch | float past them, harmless |
-| Wisps (`w`) | harmless | **hurt on touch** |
-| Movement | walk and jump | **fly**: hold jump to rise, soft gravity when you let go |
-| Time | normal | ×2.5 slower, the avatar keeps 1.2× speed |
+| ![플레이어 선택](docs/ko/ko-players.png) | ![방 2-1](docs/ko/ko-room-2-1.png) | ![방 3-2](docs/ko/ko-room-3-2.png) |
 
-There are three hearts, for everyone. The astral bar drains while projected (16/s,
-characters vary, about seven seconds with Iris) and waiting gives back only a quarter of it (3.5/s for Iris, after a two-second delay); every room starts with a full bar. Empty it and projection locks for
-a moment. Potions refill it; health potions restore a heart; shards are memory
-fragments that also give a little energy.
+## 한글화 내용
 
-You cannot come back to the body inside a wall, in mid-air, or standing on an
-astral slab: the projection holds until your feet are on something that exists in
-both worlds. If the bar runs out while you are somewhere impossible, the game
-nudges you to the nearest free tile.
+- **한국어(ko)를 세 번째 언어로 추가**하고 기본 언어로 설정했습니다. 타이틀의 `L` 키나 일시정지 메뉴에서 한국어 → English → Español 순으로 바꿀 수 있습니다.
+- 메뉴, HUD, 안내 메시지, 플레이어 화면, 세계 지도, 기록, 크레딧, 장 소개·결말 이야기, 동료 NPC 대사, 캐릭터 소개를 번역했습니다.
+- 캐릭터·동료 이름(Iris, Nao, Vero, Lumen, Oria, Sella, Nadir)은 원문 그대로 두고, 'El Archivista'만 '기록관'으로 표시합니다.
+- 한글 픽셀 글꼴 [Galmuri11](https://github.com/quiple/galmuri) (SIL OFL 1.1)을 내장했습니다. 라이선스 파일은 `public/fonts/Galmuri-OFL.md`입니다.
+- 번역은 영어 원문을 기준으로 했으며, `src/content/ko.ts`에 있습니다. 스페인어·영어 데이터는 그대로입니다.
+- `tests/ko.test.ts`가 모든 영어 문장에 한국어 번역이 있는지, UI 문구의 `{변수}` 자리표시자가 맞는지 검사합니다.
 
-## Chapters
+## 조작법
 
-1. **El umbral** — the wall, the first astral slab, and the broken gallery: walls in a row, a slab bridge and a ledge over spikes. *(1-1–1-4)*
-2. **Las ruedas** — spinning wheels, shades, and the corridor of hours: a mover and a wheel over pits, then a slab under a wisp. *(2-1–2-4)*
-3. **La torre astral** — vertical climbs, wisps, the allies who kept a lamp on,
-   and the final passage: a wall to the sky, a stair over spikes, Lumen's
-   farewell and the astral door. *(3-1–3-4)*
-4. **El ático** *(hidden)* — opens from the title after a run ends with all nine
-   shards: one room, two voices, and what the tower kept upstairs. *(4-1)*
+- `←` `→` 또는 `A` `D`: 이동 · `Space`, `↑`, `W`: 점프 (길게 누르면 높이, 짧게 누르면 작은 점프)
+- `Shift`: 유체 투사 (누르고 있는 동안 유지). 유체 상태에서는 점프를 길게 누르면 날고, 두 번 두드리면 유체 점프
+- `Esc`: 일시정지·설정 · `R`: 방 다시 시작 · `M`: 음소거
+- 타이틀: `C` 이어하기, `L` 언어, `V` 세계 지도, `B` 기록, `T` 다락방(해금 후), `P` 플레이어
+- 게임패드와 모바일 터치 패드를 지원합니다.
 
-Each chapter opens with a story card and closes with one; the flow between levels
-is continuous (you walk through the door). Altars are save points: they write the
-run to `localStorage`, and that is where you come back after dying.
+## 두 개의 세계
 
-Players are local: a name, a save, a record and an attic, one set per player, all
-in the browser. There is no account and no server, so the itch build and the
-single-file build behave exactly the same. The first launch after this existed
-recovers the old single save as the first player (named `Jugador 1`; `F2` on the
-player card renames it).
+| | 육체 | 유체 |
+| --- | --- | --- |
+| 바닥, 발판 | 단단함 | 단단함 |
+| 벽 | 단단함 | **통과** |
+| 유체 슬랩 | 희미한 윤곽만 보임 | 단단함 |
+| 장막 | **통과** | 단단함 |
+| 가시 | 피해 | 피해 |
+| 그림자 | 닿으면 피해 | 지나가도 안전 |
+| 도깨비불 | 안전 | **닿으면 피해** |
 
-The title also has a local board of times: the best run of each player with each
-body, in this browser. Attic runs and map replays never enter it.
+## 개발
 
-Every run is on a clock. The HUD counts the time you actually play (the pause menu
-does not), the credits compare it with your best, and the title keeps the record.
-
-Finish a run with **all nine shards** and the title opens **El ático** (*the attic*):
-a hidden fourth chapter with one room, two new voices and the part of the story the
-tower kept upstairs. It is not part of the main run and never competes for the record.
-
-Three bodies, one story: **Iris** (balanced), **Nao** (fast and light, the bar
-drains faster) and **Vero** (slow and sturdy, cheaper projection). All of them have
-three hearts; their stats are multipliers in
-[`src/content/characters.ts`](src/content/characters.ts).
-
-## Run it
-
-```sh
-npm ci
+```bash
+npm install
 npm run dev      # http://localhost:5173
-npm test         # level shape, allies, shard count
-npm run build    # tsc --noEmit && vite build -> dist/
-npm run zip      # astral-jump-<version>.zip, index.html at the root, for itch.io
-npm run single   # astral-jump-<version>.html: the whole game in one file
-npm run release  # both, plus the checks (relative paths, forward-slash zip entries)
+npm test         # 번역 검사 포함 테스트
+npm run build    # tsc + vite build, dist/ 생성
 ```
 
-In development, `?room=2-4&pill=1` (or `__jump('2-4', 1)` in the console) starts straight
-in a room, on one of its pills. It is stripped from the published build.
+기술 스택: Phaser 3, TypeScript, Vite. 그래픽과 사운드는 모두 코드로 생성되며 별도 에셋 파일이 없습니다.
 
-`npm run lab` builds the thread prototype, one room on its own, as
-`astral-jump-lab-thread.html`. The game build does not contain it.
+## 배포
 
-## Structure
+`gh-pages` 브랜치에 빌드 결과(`dist/`)를 올려 GitHub Pages로 배포합니다. 빌드는 상대 경로(`base: './'`)라 하위 경로에서도 동작합니다.
 
-```
-src/
-  config.ts              tuning in one place (physics, astral, player)
-  types.ts               the data model: chapters, levels, characters, save
-  content/
-    chapters.ts          the game as data: 3 chapters, 9 ASCII levels, allies, story
-    level.ts             ASCII parser + which tiles are solid in each world
-    characters.ts        the three bodies (palette + stat multipliers)
-    strings.ts           every UI string, ES and EN, side by side
-  core/
-    art.ts               every visible pixel, generated at boot
-    backdrop.ts          parallax sky and the astral sky that fades in
-    events.ts            typed emitter: systems talk without knowing each other
-    gamepad.ts           one poller for every pad, edges included
-    input.ts             keyboard + pad + gamepad, edges vs held
-    profiles.ts          local players: the book of names and which one is active
-    save.ts              save and settings, keyed by the active player
-    run.ts               progress: chapter, level, shards, checkpoint, clock
-    time.ts              m:ss formatting for the HUD, the credits and the title
-  systems/
-    vitals.ts            hp + astral energy, no Phaser
-    astral.ts            the projection state machine and its budget
-  entities/
-    Player.ts            movement, coyote time, jump buffer, poses
-    Enemy.ts             Walker (patrols) and Wisp (astral-only threat)
-    Platforms.ts         moving platforms and spinner wheels, with carry
-  audio/
-    engine.ts            Web Audio graph: compressor, generated reverb, SFX
-    music.ts             a 16th-note sequencer, one theme per chapter
-  scenes/
-    BootScene.ts         builds the textures and opens the right first card
-    ProfileScene.ts      "who plays?": a card per player; create, rename or delete
-    TitleScene.ts        character select, language, continue
-    StoryScene.ts        chapter cards and the ending
-    CreditsScene.ts      the roll of names, the run summary and the record
-    GameScene.ts         the level: tiles, spawns, HUD, astral, doors
-  ui/
-    hud.ts               chapter, level, energy, life, shards, clock, toasts
-    dialogue.ts          typewriter box used by the allies
-    touch.ts             DOM pad -> the same input as the keyboard
-tests/
-  levels.test.ts         guards the maps and the chapter shape
-  time.test.ts           guards the clock format and the saved time
-```
+## 라이선스와 출처
 
-## Extending it
-
-- **A chapter**: add an object to `CHAPTERS` in `src/content/chapters.ts` with
-  `story`, `outro`, `theme` and `levels`. Nothing in the scenes changes; the
-  story card, save point and music follow.
-- **A level**: one more entry with an ASCII `map` and `objects`. Tiles are
-  documented at the top of the file; `npm test` checks the spawn and the door
-  have floor under them, and that every ally marked `n` has an ally object.
-- **A tile or a pickup**: add the character to the parser in `level.ts`, draw it
-  in `art.ts` (or reuse one), and handle it in `buildSpawns`.
-- **A mechanic**: listen to the bus in `GameScene.wireEvents` and put the state
-  machine in `src/systems/`. The astral bar is the reference: `Vitals` holds the
-  numbers, `AstralSystem` the rules, the scene only reacts.
-- **A character**: one entry in `characters.ts`; the sprite, the card and the
-  stats all come from it.
-- **A music theme**: one entry in `THEMES` in `music.ts` (bpm, four chords, a bell
-  line).
-
-## Audio
-
-No files: the music is a step sequencer over chord progressions (pads, bass,
-arpeggio, bell, brush) — one theme for the menu and a different one for each
-chapter — and every sound is an oscillator or a noise buffer. A generated plate
-reverb and a low-pass filter sit on the music bus; the filter closes while
-projected, so the shift is audible. Browsers demand a gesture, so nothing plays
-until the first click or key. `M` mutes, and the pause menu toggles it.
-
-## Assets and licences
-
-There is nothing to license: no images, fonts or audio files. Phaser is MIT. The
-margin comments in `src/core/art.ts` are the art direction; the palettes are the
-style guide. Code, procedural art and synthesised audio were built with OpenCode
-and Claude Code, using DeepSeek V4.1 Flash 1017, gpt-6-luna, claude-sonnet-5.5 and
-claude-opus-5.5.
-
-## Status
-
-Playable prototype, end to end: title → character → twelve rooms → three story
-cards → ending → credits. The mechanics were checked in a browser (movement, jump,
-flight, wall phasing, the bar burning out, death and respawn, shards, the mover
-carry, the wheels, dialogue, doors, pause and settings, the clock and the record,
-the ending, the unlock and the attic chapter) and the maps were redesigned for
-this pass — **the level difficulty is the owner's to playtest**, not something the
-code can prove. What comes next: tune the rooms with real runs, more enemy types,
-and a proper sound pass by ear.
+원작 코드는 David7ce의 MIT 라이선스(`LICENSE`)를 따르며, 이 저장소는 한국어 번역을 더한 비공식 한글판입니다. 원작과 기술 문서는 [원본 저장소](https://github.com/David7ce/astral-jump)를 참고하세요.

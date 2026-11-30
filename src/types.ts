@@ -145,4 +145,4 @@ export interface Settings {
   collectedShards?: string[];
 }
 
-export type Lang = 'es' | 'en';
+export type Lang = 'es' | 'en' | 'ko';

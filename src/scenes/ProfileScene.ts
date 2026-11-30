@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { audio } from '../audio/engine';
 import { music } from '../audio/music';
 import { totalShards } from '../content/chapters';
@@ -98,7 +99,7 @@ export class ProfileScene extends Phaser.Scene {
 
   private text(x: number, y: number, value: string, size: number, color: string): Phaser.GameObjects.Text {
     return this.add
-      .text(x, y, value, { fontFamily: 'monospace', fontSize: `${size}px`, color })
+      .text(x, y, value, { fontFamily: FONT_FAMILY, fontSize: `${size}px`, color })
       .setOrigin(0.5);
   }
 
@@ -280,7 +281,7 @@ export class ProfileScene extends Phaser.Scene {
     const add = (x: number, y: number, key: StringKey, size: number, color: string, action: () => void) => {
       const button = this.add
         .text(x, y, t(this.lang, key), {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: `${size}px`,
           color,
           backgroundColor: '#151029',

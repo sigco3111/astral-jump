@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { CHARACTERS } from '../content/characters';
 import { totalShards } from '../content/chapters';
 import { t } from '../content/strings';
@@ -32,7 +33,7 @@ export class TimesScene extends Phaser.Scene {
     this.add.image(-240, 0, 'bg-sky').setOrigin(0, 0);
     this.add.rectangle(0, 0, VIEW_W, VIEW_H, 0x05040c, 0.75).setOrigin(0);
     const text = (x: number, y: number, value: string, size: number, color: string) =>
-      this.add.text(x, y, value, { fontFamily: 'monospace', fontSize: `${size}px`, color });
+      this.add.text(x, y, value, { fontFamily: FONT_FAMILY, fontSize: `${size}px`, color });
 
     text(VIEW_W / 2, 52, t(lang, 'times.title'), 30, '#f2e8d5').setOrigin(0.5).setLetterSpacing(6);
     text(VIEW_W / 2, 88, t(lang, 'times.scope'), 12, '#98a6c4').setOrigin(0.5);

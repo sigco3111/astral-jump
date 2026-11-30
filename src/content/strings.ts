@@ -2,7 +2,8 @@
  * All UI copy lives here, in both languages. Adding a string means adding it to
  * ES and EN; TypeScript refuses the build if EN misses one.
  */
-import type { Lang } from '../types';
+import type { Lang, Localized } from '../types';
+import { KO_TEXT, KO_UI } from './ko';
 
 const ES = {
   'title.tagline': 'La torre se paró a medianoche. Sal de tu cuerpo para subir.',
@@ -132,6 +133,12 @@ const ES = {
   'touch.right': '▶',
   'touch.jump': 'SALTO',
   'touch.astral': 'ASTRAL',
+
+  'map.world': 'MUNDO 1 · LA TORRE DETENIDA',
+  'map.pick': 'Elige una sala desbloqueada',
+  'map.help': 'Flechas elegir · ENTER jugar · ESC volver',
+  'map.back': 'VOLVER',
+  'map.locked': 'Sala bloqueada',
 } as const;
 
 const EN: Record<keyof typeof ES, string> = {
@@ -262,20 +269,50 @@ const EN: Record<keyof typeof ES, string> = {
   'touch.right': '▶',
   'touch.jump': 'JUMP',
   'touch.astral': 'ASTRAL',
+
+  'map.world': 'WORLD 1 · THE STOPPED TOWER',
+  'map.pick': 'Choose an unlocked room',
+  'map.help': 'Arrows choose · ENTER play · ESC back',
+  'map.back': 'BACK',
+  'map.locked': 'Locked room',
 };
 
 export type StringKey = keyof typeof ES;
 
-const TABLES: Record<Lang, Record<StringKey, string>> = { es: ES, en: EN };
+const KO = KO_UI as Record<StringKey, string>;
+
+const TABLES: Record<Lang, Record<StringKey, string>> = { es: ES, en: EN, ko: KO };
+
+export const LANGS: readonly Lang[] = ['ko', 'en', 'es'];
+
+/** Next language in the cycle: Korean, English, Spanish. */
+export function nextLang(lang: Lang): Lang {
+  return LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+}
+
+/** Short label of a language, for the pause menu. */
+export function langLabel(lang: Lang): string {
+  return lang === 'ko' ? '한국어' : lang.toUpperCase();
+}
 
 export function t(lang: Lang, key: StringKey, vars?: Record<string, string | number>): string {
-  const template = TABLES[lang][key] ?? ES[key];
+  const template = TABLES[lang][key] ?? EN[key];
   if (!vars) return template;
   return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
     name in vars ? String(vars[name]) : whole
   );
 }
 
+/** Korean copy is keyed by the English original; missing entries fall back to English. */
+export function ko(en: string): string {
+  return KO_TEXT[en] ?? en;
+}
+
+export function loc(lang: Lang, text: Localized): string {
+  return lang === 'ko' ? ko(text.en) : text[lang];
+}
+
 export function lines(lang: Lang, set: { es: string[]; en: string[] }): string[] {
+  if (lang === 'ko') return set.en.map(ko);
   return set[lang].length > 0 ? set[lang] : set.es;
 }

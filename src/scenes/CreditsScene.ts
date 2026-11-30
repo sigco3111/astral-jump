@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { FONT_FAMILY } from '../config';
 import { totalShards } from '../content/chapters';
 import { t } from '../content/strings';
 import { music } from '../audio/music';
@@ -72,7 +73,7 @@ export class CreditsScene extends Phaser.Scene {
 
     this.add
       .text(VIEW_W / 2, 92, t(this.lang, 'credits.title'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '40px',
         color: '#f2e8d5',
       })
@@ -82,7 +83,7 @@ export class CreditsScene extends Phaser.Scene {
 
     this.add
       .text(VIEW_W / 2, 136, t(this.lang, 'credits.by'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '15px',
         color: '#98a6c4',
       })
@@ -102,7 +103,7 @@ export class CreditsScene extends Phaser.Scene {
       const y = top + index * step;
       this.add
         .text(VIEW_W / 2 - 14, y, role.toUpperCase(), {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: '12px',
           color: '#7f8798',
         })
@@ -110,7 +111,7 @@ export class CreditsScene extends Phaser.Scene {
         .setLetterSpacing(2);
       this.add
         .text(VIEW_W / 2 + 14, y, value, {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: '16px',
           color: '#e8e2d6',
         })
@@ -121,7 +122,7 @@ export class CreditsScene extends Phaser.Scene {
 
     this.add
       .text(VIEW_W / 2, rowsEnd + 8, t(this.lang, 'credits.ai'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '11px',
         color: '#7f8798',
       })
@@ -141,7 +142,7 @@ export class CreditsScene extends Phaser.Scene {
             time: formatTime(this.run.timeMs),
           }),
           {
-            fontFamily: 'monospace',
+            fontFamily: FONT_FAMILY,
             fontSize: '14px',
             color: '#8fe6ff',
           }
@@ -157,7 +158,7 @@ export class CreditsScene extends Phaser.Scene {
               time: formatTime(this.bestMs),
             }),
             {
-              fontFamily: 'monospace',
+              fontFamily: FONT_FAMILY,
               fontSize: '13px',
               color: '#f2c46b',
             }
@@ -169,7 +170,7 @@ export class CreditsScene extends Phaser.Scene {
 
     this.add
       .text(VIEW_W / 2, 430, t(this.lang, 'credits.thanks'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '21px',
         color: '#f2c46b',
       })
@@ -179,7 +180,7 @@ export class CreditsScene extends Phaser.Scene {
     if (this.unlockedNow) {
       this.add
         .text(VIEW_W / 2, 464, t(this.lang, 'credits.attic'), {
-          fontFamily: 'monospace',
+          fontFamily: FONT_FAMILY,
           fontSize: '13px',
           color: '#8fe6ff',
         })
@@ -189,7 +190,7 @@ export class CreditsScene extends Phaser.Scene {
 
     const prompt = this.add
       .text(VIEW_W / 2, VIEW_H - 42, t(this.lang, 'credits.back'), {
-        fontFamily: 'monospace',
+        fontFamily: FONT_FAMILY,
         fontSize: '15px',
         color: '#8fe6ff',
       })
