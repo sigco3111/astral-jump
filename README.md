@@ -6,9 +6,9 @@
 
 **Astral Jump**는 [Game Off 2026](https://itch.io/jam/game-off-2026) (주제 **SHIFT**)에 출품된 픽셀아트 플랫포머입니다. 자정에 멈춘 탑을 오르는 몽유자가 되어, **SHIFT**를 누르는 동안 몸을 벗어난 유체 상태로 벽을 통과하세요. 시간은 느려지지만 막대가 닳습니다.
 
-| 플레이어 선택 | 방 2-1 | 방 3-2 |
+| 플레이어 선택 | 장 소개 | 방 1-1 |
 | --- | --- | --- |
-| ![플레이어 선택](docs/ko/ko-players.png) | ![방 2-1](docs/ko/ko-room-2-1.png) | ![방 3-2](docs/ko/ko-room-3-2.png) |
+| ![플레이어 선택](docs/ko/ko-players.png) | ![장 소개](docs/ko/ko-story.png) | ![방 1-1](docs/ko/ko-room-1-1.png) |
 
 ## 한글화 내용
 
