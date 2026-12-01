@@ -144,6 +144,24 @@ export class TitleScene extends Phaser.Scene {
       })
       .setOrigin(1, 0);
 
+    // Unofficial translation notice, with the link to the official game (author's request).
+    this.add
+      .text(VIEW_W - 24, VIEW_H - 30, 'Unofficial translation, based on 0.6.4', {
+        fontFamily: FONT_FAMILY,
+        fontSize: '12px',
+        color: '#98a6c4',
+      })
+      .setOrigin(1, 1);
+    this.add
+      .text(VIEW_W - 24, VIEW_H - 14, 'Official game: https://david7ce.itch.io/astral-jump', {
+        fontFamily: FONT_FAMILY,
+        fontSize: '12px',
+        color: '#8fe6ff',
+      })
+      .setOrigin(1, 1)
+      .setInteractive({ useHandCursor: true })
+      .on('pointerdown', () => window.open('https://david7ce.itch.io/astral-jump', '_blank', 'noopener'));
+
     if (this.bestMs > 0) {
       this.add
         .text(VIEW_W - 24, 58, t(this.lang, 'title.best', { time: formatTime(this.bestMs) }), {

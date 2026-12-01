@@ -3,6 +3,8 @@
 > 원작: [David7ce/astral-jump](https://github.com/David7ce/astral-jump) (MIT 라이선스) · 영문 원본 README는 [README.en.md](README.en.md)
 >
 > **▶ 플레이: https://sigco3111.github.io/astral-jump/**
+>
+> **비공식 번역 (Unofficial translation, based on 0.6.4)** · 공식 게임: **[david7ce.itch.io/astral-jump](https://david7ce.itch.io/astral-jump)**. 원작자의 허락을 받아 공개하며, 원작 1.1.0 이상은 이 포크에 합치지 않습니다.
 
 **Astral Jump**는 [Game Off 2026](https://itch.io/jam/game-off-2026) (주제 **SHIFT**)에 출품된 픽셀아트 플랫포머입니다. 자정에 멈춘 탑을 오르는 몽유자가 되어, **SHIFT**를 누르는 동안 몸을 벗어난 유체 상태로 벽을 통과하세요. 시간은 느려지지만 막대가 닳습니다.
 

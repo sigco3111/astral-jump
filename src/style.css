@@ -123,3 +123,20 @@ body {
     display: none;
   }
 }
+
+.unofficial {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 3px 8px;
+  text-align: center;
+  font: 12px/1.4 sans-serif;
+  color: #8fe6ff;
+  background: rgba(5, 4, 12, 0.75);
+  text-decoration: none;
+}
+.unofficial:hover {
+  text-decoration: underline;
+}
